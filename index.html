@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anil Prajapati — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #7fffd4;
+    --accent2: #ff6b6b;
+    --accent3: #ffd93d;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --card: #14141f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* Grid noise background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127,255,212,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,255,212,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: rgba(127,255,212,0.06);
+    top: -100px; left: -100px;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: rgba(255,107,107,0.05);
+    bottom: 20%; right: -80px;
+    animation-delay: -4s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+  }
+
+  /* Layout */
+  main { position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+  }
+  .hero-content {
+    max-width: 900px;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-size: clamp(56px, 8vw, 120px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+  }
+  .hero-name .line-1 { color: var(--text); display: block; }
+  .hero-name .line-2 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(127,255,212,0.4);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+  .hero-desc span { color: var(--accent); font-weight: 600; }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--accent2);
+  }
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    cursor: none;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: right;
+  }
+  .stat-item .stat-num {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-item .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* SECTION SHARED */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 60px;
+    line-height: 1.05;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin-top: 32px;
+  }
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon {
+    width: 32px; height: 32px;
+    background: rgba(127,255,212,0.08);
+    border: 1px solid rgba(127,255,212,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .info-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .info-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .skill-tag {
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    transition: border-color 0.2s, color 0.2s;
+    text-align: center;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-section { background: var(--surface); }
+  .project-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover { transform: translateY(-4px); }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-header {
+    padding: 32px 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .project-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+  .project-links {
+    display: flex;
+    gap: 12px;
+  }
+  .project-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .project-body { padding: 24px 32px 32px; }
+  .project-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .project-desc {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .feature-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+  }
+  .feature-item::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .tech-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tech-badge {
+    padding: 4px 10px;
+    background: rgba(127,255,212,0.06);
+    border: 1px solid rgba(127,255,212,0.15);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    max-width: 700px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .contact-card {
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::after {
+    content: '↗';
+    position: absolute;
+    top: 20px; right: 20px;
+    color: var(--muted);
+    font-size: 16px;
+    transition: color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent); }
+  .contact-card:hover::after { color: var(--accent); }
+  .contact-card-icon { font-size: 24px; margin-bottom: 12px; display: block; }
+  .contact-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .contact-card-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .scroll-top {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .scroll-top:hover { color: var(--accent); }
+
+  /* Divider line */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Typewriter */
+  .typewriter {
+    display: inline-block;
+    border-right: 3px solid var(--accent);
+    animation: blink 0.75s step-end infinite;
+    padding-right: 4px;
+  }
+  @keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--accent); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { position: static; flex-direction: row; gap: 32px; margin-top: 48px; text-align: left; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .feature-list { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <div class="nav-logo">AP_DEV</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/anilprajapati786ashok-blip" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">FULL STACK DEVELOPER</div>
+      <h1 class="hero-name">
+        <span class="line-1">ANIL</span>
+        <span class="line-2">PRAJAPATI</span>
+      </h1>
+      <p class="hero-desc">
+        Building things for the web — <span>React</span>, <span>Node.js</span>, <span>Machine Learning</span>.
+        Student at <span>Kanpur Institute of Technology</span>. Making tools that actually matter.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">VIEW WORK</a>
+        <a href="#contact" class="btn-outline">GET IN TOUCH</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Repositories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">57</div>
+        <div class="stat-label">Contributions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Tech Stacks</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">01 / ABOUT</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>
+          I'm <strong>Anil Prajapati</strong>, a full stack developer and CS student at
+          <strong>Kanpur Institute of Technology</strong>, Kanpur. I build end-to-end web applications
+          with a focus on clean architecture and real-world impact.
+        </p>
+        <p>
+          My work spans from frontend interfaces in <strong>React</strong> to backend systems with
+          <strong>Node.js & Express</strong>, and I've dipped into <strong>Machine Learning</strong> —
+          building a computer vision pipeline for student attendance automation with MobileNetV2.
+        </p>
+        <p>
+          I care about building tools that don't just work — they feel good to use.
+        </p>
+
+        <div class="info-card" style="margin-top:32px;">
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">LOCATION</div>
+              <div class="info-value">Kanpur, Uttar Pradesh — 208001</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🎓</div>
+            <div>
+              <div class="info-label">INSTITUTION</div>
+              <div class="info-value">Kanpur Institute of Technology</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📱</div>
+            <div>
+              <div class="info-label">PHONE</div>
+              <div class="info-value">+91 7307173589</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📧</div>
+            <div>
+              <div class="info-label">EMAIL</div>
+              <div class="info-value">anilprajapati786ashok@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay: 0.15s;">
+        <div class="section-label" style="margin-bottom: 20px;">TECH I WORK WITH</div>
+        <div class="skills-grid">
+          <div class="skill-tag">React.js</div>
+          <div class="skill-tag">Node.js</div>
+          <div class="skill-tag">Express.js</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">HTML / CSS</div>
+          <div class="skill-tag">Tailwind CSS</div>
+          <div class="skill-tag">C++</div>
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">ML / CV</div>
+          <div class="skill-tag">REST APIs</div>
+          <div class="skill-tag">Git / GitHub</div>
+          <div class="skill-tag">Vercel / Render</div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 28px; background: var(--card); border: 1px solid var(--border);">
+          <div class="section-label" style="margin-bottom: 16px;">CURRENTLY</div>
+          <p style="color: var(--muted); font-size: 14px; line-height: 1.7; font-weight: 400;">
+            Building AI-powered developer tools. Open to internships and collaborative projects.
+            Exploring the intersection of <span style="color: var(--accent);">AI + developer productivity</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects-section">
+    <div class="section-label">02 / PROJECTS</div>
+    <h2 class="section-title">What I've Built</h2>
+
+    <!-- DevConnect Pro -->
+    <div class="project-card fade-up" style="margin-bottom: 24px;">
+      <div class="project-header">
+        <div class="project-number">PROJECT — 001</div>
+        <div class="project-links">
+          <a href="https://devconnect-pro-v2.vercel.app/" target="_blank" class="project-link">LIVE ↗</a>
+          <a href="https://github.com/anilprajapati786ashok-blip/devconnect-pro-v2" target="_blank" class="project-link">CODE ↗</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">DevConnect Pro</h3>
+        <p class="project-desc">
+          A full-stack career platform built for developers — combining AI-powered resume analysis,
+          adaptive mock interviews, and a portfolio showcase in one place. Not another generic job board.
+          A platform that actually understands what you're worth.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">AI Resume Analyzer</div>
+          <div class="feature-item">Improved Resume Generator</div>
+          <div class="feature-item">Adaptive Interview AI</div>
+          <div class="feature-item">Company-wise Interview Tracks</div>
+          <div class="feature-item">3 Difficulty Modes</div>
+          <div class="feature-item">Portfolio Builder</div>
+          <div class="feature-item">ATS-Friendly Output</div>
+          <div class="feature-item">Real-time Difficulty Calibration</div>
+        </div>
+
+        <div class="tech-stack">
+          <span class="tech-badge">REACT</span>
+          <span class="tech-badge">NODE.JS</span>
+          <span class="tech-badge">TAILWIND CSS</span>
+          <span class="tech-badge">JAVASCRIPT</span>
+          <span class="tech-badge">AI API</span>
+          <span class="tech-badge">VERCEL</span>
+          <span class="tech-badge">RENDER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aviothic / ML Project -->
+    <div class="project-card fade-up" style="margin-bottom: 24px; transition-delay: 0.1s;">
+      <div class="project-header">
+        <div class="project-number">PROJECT — 002</div>
+        <div class="project-links">
+          <a href="https://github.com/anilprajapati786ashok-blip/Aviothic2.0_ActoProtector" target="_blank" class="project-link">CODE ↗</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Aviothic 2.0 — ActoProtector</h3>
+        <p class="project-desc">
+          Student attendance automation via a computer vision pipeline using the MobileNetV2 backbone,
+          deployed on Android. A practical ML application solving a real operational problem in educational institutions.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">MobileNetV2 CV Pipeline</div>
+          <div class="feature-item">Android Deployment</div>
+          <div class="feature-item">Attendance Automation</div>
+          <div class="feature-item">Real-time Detection</div>
+        </div>
+
+        <div class="tech-stack">
+          <span class="tech-badge">C++</span>
+          <span class="tech-badge">MOBILENETV2</span>
+          <span class="tech-badge">COMPUTER VISION</span>
+          <span class="tech-badge">ANDROID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEB Clone -->
+    <div class="project-card fade-up" style="transition-delay: 0.2s;">
+      <div class="project-header">
+        <div class="project-number">PROJECT — 003</div>
+        <div class="project-links">
+          <a href="https://github.com/anilprajapati786ashok-blip/WEB-Clone" target="_blank" class="project-link">CODE ↗</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Amazon Web Clone</h3>
+        <p class="project-desc">
+          A faithful frontend clone of Amazon's web interface — built to sharpen HTML, CSS, and layout skills
+          with attention to detail on a complex, real-world UI.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-badge">HTML</span>
+          <span class="tech-badge">CSS</span>
+          <span class="tech-badge">JAVASCRIPT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-label">03 / CONTACT</div>
+      <h2 class="section-title">Let's Build<br/>Something.</h2>
+      <p style="color: var(--muted); font-size: 16px; line-height: 1.7; font-weight: 400; max-width: 480px;">
+        Open to internships, collaborations, and interesting problems.
+        If you've got something worth building — reach out.
+      </p>
+
+      <div class="contact-grid">
+        <a href="mailto:anilprajapati786ashok@gmail.com" class="contact-card">
+          <span class="contact-card-icon">✉️</span>
+          <div class="contact-card-label">EMAIL</div>
+          <div class="contact-card-value">anilprajapati786ashok<br/>@gmail.com</div>
+        </a>
+        <a href="tel:+917307173589" class="contact-card">
+          <span class="contact-card-icon">📱</span>
+          <div class="contact-card-label">PHONE</div>
+          <div class="contact-card-value">+91 7307173589</div>
+        </a>
+        <a href="https://github.com/anilprajapati786ashok-blip" target="_blank" class="contact-card">
+          <span class="contact-card-icon">🐙</span>
+          <div class="contact-card-label">GITHUB</div>
+          <div class="contact-card-value">anilprajapati786ashok-blip</div>
+        </a>
+        <a href="https://devconnect-pro-v2.vercel.app/" target="_blank" class="contact-card">
+          <span class="contact-card-icon">🚀</span>
+          <div class="contact-card-label">LIVE PROJECT</div>
+          <div class="contact-card-value">DevConnect Pro v2</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 ANIL PRAJAPATI — KANPUR INSTITUTE OF TECHNOLOGY</p>
+  <a href="#" class="scroll-top">↑ BACK TO TOP</a>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Hero name scramble
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function scramble(el, original, duration = 800) {
+    let start = null;
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const revealed = Math.floor(progress * original.length);
+      let display = '';
+      for (let i = 0; i < original.length; i++) {
+        if (i < revealed) display += original[i];
+        else if (original[i] === ' ') display += ' ';
+        else display += chars[Math.floor(Math.random() * chars.length)];
+      }
+      el.textContent = display;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  setTimeout(() => {
+    const line1 = document.querySelector('.line-1');
+    const line2 = document.querySelector('.line-2');
+    scramble(line1, 'ANIL', 600);
+    setTimeout(() => scramble(line2, 'PRAJAPATI', 900), 200);
+  }, 300);
+</script>
+</body>
+</html>
